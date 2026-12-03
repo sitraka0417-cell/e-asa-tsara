@@ -131,7 +131,7 @@ fun YearChip(vm: AppVM) {
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             (cur - 6..cur + 3).reversed().forEach { y ->
-                DropdownMenuItem(text = { Text(if (y == vm.year) "$y  ✓" else "$y") }, onClick = { vm.setYear(y); open = false })
+                DropdownMenuItem(text = { Text(if (y == vm.year) "$y  ✓" else "$y") }, onClick = { vm.changeYear(y); open = false })
             }
         }
     }

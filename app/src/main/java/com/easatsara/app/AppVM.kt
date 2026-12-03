@@ -72,7 +72,7 @@ class AppVM(app: Application) : AndroidViewModel(app) {
     fun openForm(id: String, rid: String? = null, prefill: Map<String, String> = emptyMap()) = push(Screen.Form(id, rid, prefill))
 
     // ----- année -----
-    fun setYear(y: Int) {
+    fun changeYear(y: Int) {
         year = y
         prefs.edit().putInt("year", y).apply()
         restart()
