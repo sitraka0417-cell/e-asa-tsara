@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,14 +32,27 @@ jobs:
       - name: Vérifier google-services.json
         run: |
           if [ ! -f app/google-services.json ]; then
-            echo "::error::app/google-services.json est manquant (ajoutez-le dans le dossier app/ ou créez le secret GOOGLE_SERVICES_JSON)"
+            echo "::error::app/google-services.json est manquant"
             exit 1
           fi
 
       - name: Compiler l'APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
+      - name: Renommer l'APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk e-asa-Tsara.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: e-asa-Tsara-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: e-asa-Tsara.apk
+
+      - name: Publier la release (lien direct)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --cleanup-tag -y || true
+          gh release create apk-latest e-asa-Tsara.apk \
+            --title "e-asa Tsara (APK)" \
+            --notes "Dernière version de l'application e-asa Tsara." \
+            --latest
