@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "524477899489",
+    "project_id": "e-asatsara",
+    "storage_bucket": "e-asatsara.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:524477899489:android:2ae2becbd99985215c4da0",
+        "android_client_info": {
+          "package_name": "com.easatsara.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCogoijKYCPezfYCgCKlWsx9r5rojlY0cw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
